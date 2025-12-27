@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Vazhai-ilai Kadai</title>
+	<style>
+		body{
+			font-family: Arial, sans-serif;
+			background-color: #f4f6f7;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+			margin: 0;
+		}
+		.form-con{
+			background-color: #fff;
+			padding: 30px 40px;
+			border-radius: 10px;
+			box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+			width: 350px;
+		}
+		.form-con h1{
+			text-align: center;
+			margin-bottom: 25px;
+			color: #333;
+		}
+		.form-con input[type="text"],
+		.form-con input[type="email"],
+		.form-con input[type="password"],
+		.form-con input[type="tel"]{
+			width: 100%;
+			padding: 10px 12px;
+			margin-bottom: 15px;
+			border-radius: 5px;
+			font-size: 13px;
+			transition: border-color 0.3s;
+		}
+		.form-con input:focus{
+			border-color: #007bff;
+			outline:none;
+		}
+		.form-con button{
+			width: 100px;
+			padding: 10px;
+			background-color: green;
+			color: white;
+			font-size: 16px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+		.form-con button:hover{
+			background-color: #0056b3;
+		}
+		.form-con p{
+			text-align: center;
+			font-size: 14px;
+			margin-top: 10px;
+		}
+	</style>
+</head>
+<body>
+	<div class="form-con">
+		<h1>Register Form</h1>
+		<form id="pk">
+			<label>First-Name:</label>
+			<input id="first"type="text" name="firstname"placeholder="firstname"><br>
+			<label>Second-Name:</label>
+			<input id="second" type="text" name="secondname"placeholder="secondname"><br>
+			<label>Email-Id:</label>
+			<input id="email" type="email" name="email"placeholder="email-Id"><br>
+			<label>Phone-no:</label>
+			<input id="phone" type="tel" name="phone"placeholder="phonenumber"><br>
+			<label>Password:</label>
+			<input id="pass" type="password" name="password"placeholder="password">
+			<label>comfirm:</label>
+			<input id="comfirm" type="password" name="password"placeholder="comfirm">
+			<button type="submit" class="btn">Register</button></a>
+		</form>
+		<p>Already have an account?<a href="index.html">Login-page</a></p>
+	</div>
+	<script>
+		document.querySelector("#pk").addEventListener("submit", e=>{
+			e.preventDefault();
+			const FirstName=document.querySelector("#first").value.trim();
+			const SecondName=document.querySelector("#second").value.trim();
+			const Email=document.querySelector("#email").value.trim();
+			const Phone=document.querySelector("#phone").value.trim();
+			const Password=document.querySelector("#pass").value;
+			const Comfirm=document.querySelector("#comfirm").value;
+			if(Password!==Comfirm){
+				alert("Password do not match!");
+				return;
+			}
+			let users=JSON.parse(localStorage.getItem("users")||"[]");
+			if (users.find(u=>u.Email===Email)) {
+				alert("User already exists!");
+				location.href="Vazhai-login.html";return;
+			}
+			users.push({FirstName,SecondName,Email,Phone,Password});
+			localStorage.setItem("users",JSON.stringify(users));
+			alert("Account created Successfully! Please login");
+			location.href="Vazhai-login.html";
+		});
+
+	</script>
+</body>
+</html>

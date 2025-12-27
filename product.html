@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vazhai Kadai - Product CRUD</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: green;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 30%;
+        }
+
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .edit { background: orange; }
+        .delete { background: red; }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        img {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Vazhai Kadai - Product Management</h1>
+
+<div class="container">
+
+    <input type="hidden" id="index">
+
+    <input type="text" id="name" placeholder="Product Name">
+    <input type="number" id="price" placeholder="Price">
+    <input type="file" id="image" accept="image/*">
+
+    <br>
+    <button onclick="saveProduct()">Save</button>
+    <button onclick="clearAll()">Clear All</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="productList"></tbody>
+    </table>
+    <button onclick="ok()">Ok</button>
+
+</div>
+
+<script>
+    let products = JSON.parse(localStorage.getItem("products")) || [];
+
+    function displayProducts() {
+        let list = document.getElementById("productList");
+        list.innerHTML = "";
+
+        products.forEach((p, i) => {
+            list.innerHTML += `
+                <tr>
+                    <td><img src="${p.image}"></td>
+                    <td>${p.name}</td>
+                    <td>${p.price}</td>
+                    <td>
+                        <button class="edit" onclick="editProduct(${i})">Edit</button>
+                        <button class="delete" onclick="deleteProduct(${i})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        });
+
+        localStorage.setItem("products", JSON.stringify(products));
+    }
+
+    function saveProduct() {
+        let name = document.getElementById("name").value;
+        let price = document.getElementById("price").value;
+        let imageFile = document.getElementById("image").files[0];
+        let index = document.getElementById("index").value;
+
+        if (name === "" || price === "" || (!imageFile && index === "")) {
+            alert("Please fill all fields");
+            return;
+
+        }
+
+
+        if (imageFile) {
+            let reader = new FileReader();
+            reader.onload = function () {
+                let product = {
+                    name,
+                    price,
+                    image: reader.result
+                };
+
+                if (index === "") {
+                    products.push(product);
+                } else {
+                    products[index] = product;
+                    document.getElementById("index").value = "";
+                }
+
+                clearForm();
+                displayProducts();
+            };
+            reader.readAsDataURL(imageFile);
+        } else {
+            // update without changing image
+            products[index].name = name;
+            products[index].price = price;
+            document.getElementById("index").value = "";
+            clearForm();
+            displayProducts();
+        }
+    }
+
+    function editProduct(i) {
+        document.getElementById("name").value = products[i].name;
+        document.getElementById("price").value = products[i].price;
+        document.getElementById("index").value = i;
+    }
+
+    function deleteProduct(i) {
+        if (confirm("Are you sure?")) {
+            products.splice(i, 1);
+            displayProducts();
+        }
+    }
+
+    function clearForm() {
+        document.getElementById("name").value = "";
+        document.getElementById("price").value = "";
+        document.getElementById("image").value = "";
+    }
+
+    function clearAll() {
+        localStorage.clear();
+        products = [];
+        displayProducts();
+    }
+    function ok(argument) {
+        window.location.href="dashboard.html";
+    }
+
+    displayProducts();
+</script>
+
+</body>
+</html>
